@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Sanskar Purohit — 2nd Year B.Tech Computer Science / AI-ML Student portfolio.">
+
+    <meta name="theme-color" content="#15100c">
+
+    <title>Sanskar Purohit — AI/ML • Software • Data</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        (() => {
+            try {
+                const theme = localStorage.getItem("portfolio-theme");
+                const font = localStorage.getItem("portfolio-font");
+
+                document.documentElement.dataset.theme =
+                    theme === "light" ? "light" : "dark";
+
+                if (font) {
+                    document.documentElement.dataset.font = font;
+                }
+
+            } catch (_) {
+                document.documentElement.dataset.theme = "dark";
+            }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PAGE LOADER -->
+    <div class="page-loader" id="pageLoader" aria-hidden="true">
+        <div class="loader-mark">
+            <span class="loader-ring"></span>
+            <span class="loader-initials">SANSKAR</span>
+        </div>
+
+        <p>INITIALIZING PORTFOLIO</p>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+
+    <!-- BACKGROUND -->
+    <div class="site-background" aria-hidden="true">
+
+        <div class="background-grid"></div>
+
+        <div class="background-orb orb-one"></div>
+        <div class="background-orb orb-two"></div>
+        <div class="background-orb orb-three"></div>
+
+        <canvas id="particleCanvas"></canvas>
+
+    </div>
+
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+
+        <div class="nav-container">
+
+            <a class="brand"
+               href="#home"
+               aria-label="Sanskar's Portfolio home">
+
+                Sanskar's Portfolio
+
+            </a>
+
+
+            <nav class="navigation"
+                 id="navigation"
+                 aria-label="Primary navigation">
+
+                <a class="nav-link active" href="#home">
+                    Home
+                </a>
+
+                <a class="nav-link" href="#about">
+                    About
+                </a>
+
+                <a class="nav-link" href="#skills">
+                    Skills
+                </a>
+
+                <a class="nav-link" href="#projects">
+                    Projects
+                </a>
+
+                <a class="nav-link" href="#education">
+                    Education
+                </a>
+
+                <a class="nav-link" href="#achievements">
+                    Achievements
+                </a>
+
+                <a class="nav-link nav-contact-link" href="#contact">
+                    Contact
+                </a>
+
+                <a class="nav-github"
+                   href="https://github.com/s4nskr"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    GitHub <span>↗</span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="nav-tools"
+                 aria-label="Appearance controls">
+
+                <button class="theme-toggle"
+                        id="themeToggle"
+                        type="button"
+                        aria-label="Switch to light mode"
+                        aria-pressed="false">
+
+                    <span class="theme-icon" aria-hidden="true">
+                        ☼
+                    </span>
+
+                    <span class="theme-toggle-label">
+                        Light
+                    </span>
+
+                </button>
+
+
+                <button class="settings-toggle"
+                        id="settingsToggle"
+                        type="button"
+                        aria-label="Open customization settings"
+                        aria-expanded="false"
+                        aria-controls="settingsPanel">
+
+                    ⚙
+
+                </button>
+
+            </div>
+
+
+            <button class="mobile-menu"
+                    id="mobileMenu"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-controls="navigation"
+                    aria-expanded="false">
+
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- SETTINGS -->
+    <aside class="settings-panel"
+           id="settingsPanel"
+           aria-label="Portfolio customization"
+           aria-hidden="true">
+
+        <div class="settings-panel-header">
+
+            <div>
+
+                <span class="section-label">
+                    CUSTOMIZE
+                </span>
+
+                <h2>
+                    Portfolio Settings
+                </h2>
+
+            </div>
+
+
+            <button class="settings-close"
+                    id="settingsClose"
+                    type="button"
+                    aria-label="Close customization settings">
+
+                ×
+
+            </button>
+
+        </div>
+
+
+        <div class="settings-group">
+
+            <span class="settings-group-label">
+                THEME
+            </span>
+
+            <div class="theme-options"
+                 role="group"
+                 aria-label="Choose theme">
+
+                <button type="button"
+                        class="theme-option"
+                        data-theme-choice="dark">
+
+                    Dark
+
+                </button>
+
+                <button type="button"
+                        class="theme-option"
+                        data-theme-choice="light">
+
+                    Light
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="settings-group">
+
+            <span class="settings-group-label">
+                FONT
+            </span>
+
+            <div class="font-options"
+                 role="group"
+                 aria-label="Choose font">
+
+                <button type="button"
+                        class="font-option"
+                        data-font="Inter"
+                        style="--option-font: Inter, sans-serif">
+
+                    Inter
+
+                </button>
+
+                <button type="button"
+                        class="font-option"
+                        data-font="Poppins"
+                        style="--option-font: Poppins, sans-serif">
+
+                    Poppins
+
+                </button>
+
+                <button type="button"
+                        class="font-option"
+                        data-font="Roboto"
+                        style="--option-font: Roboto, sans-serif">
+
+                    Roboto
+
+                </button>
+
+                <button type="button"
+                        class="font-option"
+                        data-font="Montserrat"
+                        style="--option-font: Montserrat, sans-serif">
+
+                    Montserrat
+
+                </button>
+
+                <button type="button"
+                        class="font-option"
+                        data-font="Space Grotesk"
+                        style="--option-font: 'Space Grotesk', sans-serif">
+
+                    Space Grotesk
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <p class="settings-note">
+            Your preferences are saved automatically on this device.
+        </p>
+
+    </aside>
+
+
+    <div class="settings-backdrop"
+         id="settingsBackdrop"
+         hidden>
+    </div>
+
+
+    <main>
+
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+
+            <div class="hero-media" aria-hidden="true">
+
+                <video
+                    class="hero-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    poster="assets/hero-poster.jpg">
+
+                    <source
+                        src="assets/hero-background.mp4"
+                        type="video/mp4">
+
+                </video>
+
+                <div class="hero-media-tint"></div>
+                <div class="hero-media-gradient"></div>
+                <div class="hero-media-vignette"></div>
+
+            </div>
+
+
+            <div class="hero-container">
+
+                <div class="hero-copy reveal">
+
+                    <div class="eyebrow">
+
+                        <span class="status-dot"></span>
+
+                        AVAILABLE FOR LEARNING &amp; COLLABORATION
+
+                    </div>
+
+
+                    <p class="hero-kicker">
+                        HELLO, I'M
+                    </p>
+
+
+                    <h1 class="hero-name">
+
+                        Sanskar <span>Purohit.</span>
+
+                    </h1>
+
+
+                    <p class="hero-statement">
+
+                       
+
+                    </p>
+
+
+                    <div class="hero-role" aria-live="polite">
+
+                        <span id="typingText">
+                            2nd Year B.Tech Computer Science / AI-ML Student
+                        </span>
+
+                        <span class="typing-cursor"
+                              aria-hidden="true">
+                        </span>
+
+                    </div>
+
+
+                    <div class="hero-actions">
+
+                        <a class="button button-primary"
+                           href="#projects">
+
+                            View My Work <span>↓</span>
+
+                        </a>
+
+
+                        <a class="button button-secondary"
+                           href="#contact">
+
+                            Contact Me <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="hero-links"
+                         aria-label="Social links">
+
+                        <a href="https://github.com/s4nskr"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            GitHub <span>↗</span>
+
+                        </a>
+
+                        <span>•</span>
+
+                        <a href="https://www.linkedin.com/in/sanskar-purohit-26a621410/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            LinkedIn <span>↗</span>
+
+                        </a>
+
+                        <span>•</span>
+
+                        <a href="mailto:purohitsanskar09@gmail.com">
+
+                            Email <span>↗</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <a class="scroll-cue"
+               href="#about"
+               aria-label="Scroll to About section">
+
+                <span>
+                    SCROLL TO EXPLORE
+                </span>
+
+                <i></i>
+
+            </a>
+
+        </section>
+
+
+        <!-- MARQUEE -->
+        <div class="marquee"
+             aria-hidden="true">
+
+            <div class="marquee-track">
+
+                <span>ARTIFICIAL INTELLIGENCE</span>
+                <b>✦</b>
+
+                <span>MACHINE LEARNING</span>
+                <b>✦</b>
+
+                <span>SOFTWARE DEVELOPMENT</span>
+                <b>✦</b>
+
+                <span>DATA ANALYSIS</span>
+                <b>✦</b>
+
+                <span>PROBLEM SOLVING</span>
+                <b>✦</b>
+
+                <span>ARTIFICIAL INTELLIGENCE</span>
+                <b>✦</b>
+
+                <span>MACHINE LEARNING</span>
+                <b>✦</b>
+
+                <span>SOFTWARE DEVELOPMENT</span>
+                <b>✦</b>
+
+            </div>
+
+        </div>
+
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-number">
+                        01
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            ABOUT ME
+                        </p>
+
+                        <h2>
+                            Curious by nature.<br>
+                            <em>Builder by choice.</em>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="about-grid">
+
+                    <div class="about-copy reveal">
+
+                        <p class="lead">
+
+                            I'm a
+                            <strong>
+                                2nd-year B.Tech Computer Science student
+                            </strong>
+
+                            specializing in
+
+                            <strong>
+                                Artificial Intelligence &amp; Machine Learning
+                            </strong>
+
+                            at GLA University.
+
+                        </p>
+
+
+                        <p>
+
+                            Currently, I'm learning
+                            <strong>Java</strong>
+                            and strengthening my programming and
+                            problem-solving skills.
+
+                            Previously, I've worked with
+                            <strong>
+                                C, Python, DBMS and Data Engineering
+                            </strong>,
+
+                            building a foundation across programming,
+                            databases and data-oriented technologies.
+
+                        </p>
+
+
+                        <p>
+
+                            I'm interested in
+                            <strong>
+                                software development, AI/ML, data and
+                                emerging technologies
+                            </strong>,
+
+                            and enjoy learning new concepts by building
+                            practical projects.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-panel reveal reveal-delay">
+
+                        <div class="panel-row">
+
+                            <span>
+                                CURRENTLY
+                            </span>
+
+                            <strong>
+                                LEARN • BUILD • IMPROVE
+                            </strong>
+
+                        </div>
+
+
+                        <div class="panel-row">
+
+                            <span>
+                                CURRENT FOCUS
+                            </span>
+
+                            <strong>
+                                Java <i>+</i> DSA
+                            </strong>
+
+                            <small>
+                                Strengthening programming fundamentals
+                                and problem solving.
+                            </small>
+
+                        </div>
+
+
+                        <div class="panel-row">
+
+                            <span>
+                                INTERESTED IN
+                            </span>
+
+                            <div class="tag-list">
+
+                                <span>AI / ML</span>
+                                <span>Data</span>
+                                <span>Software</span>
+                                <span>Emerging Tech</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="panel-row">
+
+                            <span>
+                                MINDSET
+                            </span>
+
+                            <strong>
+                                Learn. Build. Evolve.
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILLS -->
+        <section class="section section-alt"
+                 id="skills">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-number">
+                        02
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            TECH STACK
+                        </p>
+
+                        <h2>
+                            Tools I use to<br>
+                            <em>turn ideas into code.</em>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skills-grid">
+
+
+                    <article class="skill-card reveal">
+
+                        <div class="card-index">
+                            01
+                        </div>
+
+                        <div class="skill-icon">
+                            { }
+                        </div>
+
+                        <p class="card-label">
+                            CODE
+                        </p>
+
+                        <h3>
+                            Programming Languages
+                        </h3>
+
+                        <p>
+                            Languages I'm using to build my programming
+                            foundation and improve problem-solving skills.
+                        </p>
+
+                        <div class="skill-tags">
+
+                            <span>C</span>
+                            <span>Python</span>
+                            <span>Java</span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="skill-card reveal reveal-delay">
+
+                        <div class="card-index">
+                            02
+                        </div>
+
+                        <div class="skill-icon">
+                            &lt;/&gt;
+                        </div>
+
+                        <p class="card-label">
+                            WEB
+                        </p>
+
+                        <h3>
+                            Web Development
+                        </h3>
+
+                        <p>
+                            Building responsive, interactive and visually
+                            engaging web experiences.
+                        </p>
+
+                        <div class="skill-tags">
+
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="skill-card reveal">
+
+                        <div class="card-index">
+                            03
+                        </div>
+
+                        <div class="skill-icon">
+                            DB
+                        </div>
+
+                        <p class="card-label">
+                            DATA
+                        </p>
+
+                        <h3>
+                            Database &amp; Data
+                        </h3>
+
+                        <p>
+                            Exploring databases and data-oriented
+                            technologies to understand how information
+                            is stored, processed and analyzed.
+                        </p>
+
+                        <div class="skill-tags">
+
+                            <span>SQL</span>
+                            <span>DBMS</span>
+                            <span>Data Engineering</span>
+                            <span>Data Analysis</span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="skill-card reveal reveal-delay">
+
+                        <div class="card-index">
+                            04
+                        </div>
+
+                        <div class="skill-icon">
+                            AI
+                        </div>
+
+                        <p class="card-label">
+                            AI
+                        </p>
+
+                        <h3>
+                            AI &amp; Machine Learning
+                        </h3>
+
+                        <p>
+                            Exploring intelligent systems, machine
+                            learning concepts and practical AI applications.
+                        </p>
+
+                        <div class="skill-tags">
+
+                            <span>Artificial Intelligence</span>
+                            <span>Machine Learning</span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="skill-card reveal">
+
+                        <div class="card-index">
+                            05
+                        </div>
+
+                        <div class="skill-icon">
+                            ⌘
+                        </div>
+
+                        <p class="card-label">
+                            TOOLS
+                        </p>
+
+                        <h3>
+                            Tools &amp; Platforms
+                        </h3>
+
+                        <p>
+                            Tools I use for development, version control
+                            and project collaboration.
+                        </p>
+
+                        <div class="skill-tags">
+
+                            <span>Git</span>
+                            <span>GitHub</span>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="skill-card learning-card reveal reveal-delay">
+
+                        <div class="card-index">
+                            06
+                        </div>
+
+                        <div class="skill-icon">
+                            →
+                        </div>
+
+                        <p class="card-label">
+                            NEXT
+                        </p>
+
+                        <h3>
+                            Currently Learning
+                        </h3>
+
+                        <p>
+                            Areas I'm actively improving to strengthen
+                            my technical foundation.
+                        </p>
+
+                        <div class="learning-list">
+
+                            <span>Java</span>
+                            <span>Advanced Data Structures</span>
+                            <span>Algorithms</span>
+                            <span>AI / ML</span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS -->
+        <section class="section"
+                 id="projects">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-number">
+                        03
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            PROJECTS
+                        </p>
+
+                        <h2>
+                            Building through<br>
+                            <em>practical experience.</em>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FILTERS -->
+                <div class="filter-bar reveal"
+                     role="group"
+                     aria-label="Filter projects">
+
+                    <button class="filter-btn active"
+                            data-filter="all"
+                            type="button">
+
+                        ALL
+
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="web"
+                            type="button">
+
+                        WEB
+
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="ai"
+                            type="button">
+
+                        AI / ML
+
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="data"
+                            type="button">
+
+                        DATA / API
+
+                    </button>
+
+                </div>
+
+
+                <!-- PROJECT GRID -->
+                <div class="projects-grid">
+
+
+                    <!-- PROJECT 02 — AI OBJECT DETECTOR -->
+                    <article class="project-card reveal"
+                             data-category="ai">
+
+                        <div class="project-top">
+
+                            <span>
+                                02 / AI / ML
+                            </span>
+
+                            <span class="project-symbol">
+                                CV
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            AI Object Detector
+                        </h3>
+
+
+                        <p>
+                            A computer vision project focused on detecting
+                            and identifying objects from visual input
+                            using AI and machine learning techniques.
+                        </p>
+
+
+                        <ul>
+
+                            <li>
+                                Real-time object detection
+                            </li>
+
+                            <li>
+                                Visual analysis
+                            </li>
+
+                            <li>
+                                Computer vision
+                            </li>
+
+                        </ul>
+
+
+                        <div class="skill-tags project-tags">
+
+                            <span>Python</span>
+                            <span>AI</span>
+                            <span>ML</span>
+                            <span>Computer Vision</span>
+
+                        </div>
+
+
+                        <div class="project-bottom project-bottom-live">
+
+                            <div class="project-links">
+
+                                <!-- LIVE PROJECT -->
+                                <a class="project-link-btn primary"
+                                   href="https://s4nskr.github.io/AI-Object-Detector/"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    View Live Project
+
+                                    <span aria-hidden="true">
+                                        ↗
+                                    </span>
+
+                                </a>
+
+
+                                <!-- GITHUB -->
+                                <a class="project-link-btn secondary"
+                                   href="https://github.com/s4nskr/AI-Object-Detector"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    <svg class="github-icon"
+                                         viewBox="0 0 16 16"
+                                         fill="currentColor"
+                                         aria-hidden="true">
+
+                                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+
+                                    </svg>
+
+                                    View GitHub
+
+                                </a>
+
+                            </div>
+
+
+                            <span class="project-type">
+                                AI PROJECT
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECT 03 — AI EMOTION DETECTOR -->
+                    <article class="project-card featured live-project reveal"
+                             data-category="ai">
+
+                        <div class="project-top">
+
+                            <span>
+                                03 / AI / ML
+                            </span>
+
+                            <span class="live-badge">
+
+                                <i class="live-dot"
+                                   aria-hidden="true">
+                                </i>
+
+                                LIVE
+
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            AI Emotion Detector
+                        </h3>
+
+
+                        <div class="project-category">
+                            AI / Machine Learning
+                        </div>
+
+
+                        <p>
+                            An AI-powered emotion detection application
+                            that analyzes input and identifies emotional
+                            patterns using machine learning.
+                        </p>
+
+
+                        <div class="skill-tags project-tags">
+
+                            <span>Python</span>
+                            <span>Machine Learning</span>
+                            <span>Streamlit</span>
+                            <span>AI</span>
+
+                        </div>
+
+
+                        <div class="project-bottom project-bottom-live">
+
+                            <div class="project-links">
+
+                                <a class="project-link-btn primary"
+                                   href="https://emotion-detector-zk8d2bf8smcthmjrlsgbap.streamlit.app/"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    View Live Project
+                                    <span aria-hidden="true">
+                                        ↗
+                                    </span>
+
+                                </a>
+
+
+                                <a class="project-link-btn secondary"
+                                   href="https://github.com/s4nskr/Emotion-Detector"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    <svg class="github-icon"
+                                         viewBox="0 0 16 16"
+                                         fill="currentColor"
+                                         aria-hidden="true">
+
+                                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38-.01-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+
+                                    </svg>
+
+                                    View GitHub
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROJECT 04 — SALES DASHBOARD -->
+                    <article class="project-card featured live-project reveal reveal-delay"
+                             data-category="data">
+
+                        <div class="project-top">
+
+                            <span>
+                                04 / DATA / DASHBOARD
+                            </span>
+
+                            <span class="live-badge">
+
+                                <i class="live-dot"
+                                   aria-hidden="true">
+                                </i>
+
+                                LIVE
+
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            Sales Dashboard
+                        </h3>
+
+
+                        <div class="project-category">
+                            Data Analytics / Dashboard
+                        </div>
+
+
+                        <p>
+                            An interactive sales analytics dashboard
+                            that transforms business data into clear
+                            visual insights, helping users explore
+                            sales performance and key trends.
+                        </p>
+
+
+                        <div class="skill-tags project-tags">
+
+                            <span>JavaScript</span>
+                            <span>Data Visualization</span>
+                            <span>Analytics</span>
+                            <span>Dashboard</span>
+
+                        </div>
+
+
+                        <div class="project-bottom project-bottom-live">
+
+                            <div class="project-links">
+
+                                <a class="project-link-btn primary"
+                                   href="https://s4nskr.github.io/sales_dashboard/"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    View Live Project
+
+                                    <span aria-hidden="true">
+                                        ↗
+                                    </span>
+
+                                </a>
+
+
+                                <a class="project-link-btn secondary"
+                                   href="https://github.com/s4nskr/sales_dashboard"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+
+                                    <svg class="github-icon"
+                                         viewBox="0 0 16 16"
+                                         fill="currentColor"
+                                         aria-hidden="true">
+
+                                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38-.01-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+
+                                    </svg>
+
+                                    View GitHub
+
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                
+                <!-- PROJECT 05 — PORTFOLIO BUILDER -->
+                <article class="project-card featured live-project reveal reveal-delay"
+                         data-category="web">
+
+                    <div class="project-top">
+
+                        <span>
+                            05 / WEB
+                        </span>
+
+                        <span class="live-badge">
+
+                            <i class="live-dot"
+                               aria-hidden="true">
+                            </i>
+
+                            LIVE
+
+                        </span>
+
+                    </div>
+
+
+                    <h3>
+                        Portfolio Builder
+                    </h3>
+
+
+                    <div class="project-category">
+                        Web Development / Portfolio
+                    </div>
+
+
+                    <p>
+                        An interactive portfolio builder that helps users create and
+                        customize professional portfolio websites through a simple
+                        and user-friendly workflow.
+                    </p>
+
+
+                    <div class="skill-tags project-tags">
+
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>Portfolio Builder</span>
+
+                    </div>
+
+
+                    <div class="project-bottom project-bottom-live">
+
+                        <div class="project-links">
+
+                            <!-- LIVE PROJECT -->
+                            <a class="project-link-btn primary"
+                               href="https://portfolio-builder-1-0-c3pb.vercel.app/"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                View Live Project
+
+                                <span aria-hidden="true">
+                                    ↗
+                                </span>
+
+                            </a>
+
+
+                            <!-- GITHUB -->
+                            <a class="project-link-btn secondary"
+                               href="https://github.com/princevarshney-code/Portfolio-Builder"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                <svg class="github-icon"
+                                     viewBox="0 0 16 16"
+                                     fill="currentColor"
+                                     aria-hidden="true">
+
+                                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82 1.53-.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+
+                                </svg>
+
+                                View GitHub
+
+                            </a>
+
+                        </div>
+
+
+                        <span class="project-type">
+                            WEB PROJECT
+                        </span>
+
+                    </div>
+
+                </article>
+
+
+</div>
+
+
+                <div class="projects-footer reveal">
+
+                    MORE IDEAS
+                    <span>•</span>
+
+                    MORE BUILDS
+                    <span>•</span>
+
+                    MORE TO COME
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EDUCATION -->
+        <section class="section section-alt"
+                 id="education">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-number">
+                        04
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            EDUCATION
+                        </p>
+
+                        <h2>
+                            The foundation<br>
+                            <em>behind the journey.</em>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="education-grid">
+
+
+                    <article class="education-card education-primary reveal">
+
+                        <div class="education-meta">
+
+                            <span>
+                                2025 — 2029
+                            </span>
+
+                            <span class="current-badge">
+                                CURRENT
+                            </span>
+
+                        </div>
+
+
+                        <div class="education-mark">
+                            GLA
+                        </div>
+
+
+                        <p class="card-label">
+                            GLA UNIVERSITY
+                        </p>
+
+
+                        <h3>
+                            B.Tech Computer Science &amp; Engineering
+                        </h3>
+
+
+                        <p>
+
+                            Specialization:
+
+                            <strong>
+                                Artificial Intelligence &amp; Machine Learning
+                            </strong>
+
+                        </p>
+
+
+                        <div class="location">
+                            MATHURA, INDIA
+                        </div>
+
+                    </article>
+
+
+                    <article class="education-card reveal reveal-delay">
+
+                        <div class="education-meta">
+
+                            <span>
+                                SCHOOL
+                            </span>
+
+                            <span>
+                                CLASS 10
+                            </span>
+
+                        </div>
+
+
+                        <div class="education-score">
+                            92.25<span>%</span>
+                        </div>
+
+
+                        <p class="card-label">
+                            SECONDARY SCHOOL QUALIFICATION
+                        </p>
+
+
+                        <h3>
+                            Jai Academy
+                        </h3>
+
+
+                        <p>
+                            Academic performance
+                        </p>
+
+                    </article>
+
+
+                    <article class="education-card reveal">
+
+                        <div class="education-meta">
+
+                            <span>
+                                SCHOOL
+                            </span>
+
+                            <span>
+                                CLASS 12
+                            </span>
+
+                        </div>
+
+
+                        <div class="education-score">
+                            91.4<span>%</span>
+                        </div>
+
+
+                        <p class="card-label">
+                            SENIOR SECONDARY SCHOOL QUALIFICATION
+                        </p>
+
+
+                        <h3>
+                            Mahatma Hansraj Modern Public School
+                        </h3>
+
+
+                        <p>
+                            Academic performance
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACHIEVEMENTS -->
+        <section class="section"
+                 id="achievements">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-number">
+                        05
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            ACHIEVEMENTS
+                        </p>
+
+                        <h2>
+                            Milestones that<br>
+                            <em>mark the journey.</em>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="achievement-grid">
+
+
+                    <article class="achievement-card reveal">
+
+                        <div class="achievement-number">
+                            99.91<span>%</span>
+                        </div>
+
+                        <p class="card-label">
+                            JEE MAIN 2025
+                        </p>
+
+                        <h3>
+                            Percentile
+                        </h3>
+
+                        <span class="achievement-foot">
+                            NATIONAL LEVEL • 2025
+                        </span>
+
+                    </article>
+
+
+                    <article class="achievement-card reveal reveal-delay">
+
+                        <div class="achievement-number">
+                            881
+                        </div>
+
+                        <p class="card-label">
+                            ALL INDIA RANK
+                        </p>
+
+                        <h3>
+                            JEE Main 2025
+                        </h3>
+
+                        <span class="achievement-foot">
+                            NATIONAL LEVEL • 2025
+                        </span>
+
+                    </article>
+
+
+                    <article class="achievement-card certification reveal">
+
+                        <div class="certification-mark">
+                            AZ
+                        </div>
+
+                        <p class="card-label">
+                            CERTIFICATION
+                        </p>
+
+                        <h3>
+                            AZ-900
+                        </h3>
+
+                        <p>
+                            Microsoft Azure Fundamentals
+                        </p>
+
+                        <span class="achievement-foot">
+                            CERTIFIED • CLOUD FUNDAMENTALS
+                        </span>
+
+                    </article>
+
+                </div>
+
+
+                <div class="direction-panel reveal">
+
+                    <div>
+
+                        <span class="card-label">
+                            CURRENT DIRECTION
+                        </span>
+
+                        <strong>
+                            Next →
+                        </strong>
+
+                    </div>
+
+
+                    <div class="direction-items">
+
+                        <span>Java</span>
+                        <span>Advanced Data Structures</span>
+                        <span>Algorithms</span>
+                        <span>Artificial Intelligence &amp; Machine Learning</span>
+
+                    </div>
+
+
+                    <small>
+                        ALWAYS LEARNING • 2026
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="section contact-section section-alt"
+                 id="contact">
+
+            <div class="container">
+
+                <div class="section-heading reveal">
+
+                    <span class="section-number">
+                        06
+                    </span>
+
+                    <div>
+
+                        <p class="section-label">
+                            CONTACT
+                        </p>
+
+                        <h2>
+                            Let's start a<br>
+                            <em>conversation.</em>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-grid">
+
+
+                    <div class="contact-copy reveal">
+
+                        <div class="eyebrow">
+                            OPEN TO CONNECTIONS
+                        </div>
+
+
+                        <p class="contact-lead">
+                            Have an idea, opportunity or collaboration?
+                        </p>
+
+
+                        <p>
+
+                            Whether you want to discuss a project,
+                            internship opportunity, technical collaboration,
+                            or simply connect with me, feel free to reach out.
+
+                        </p>
+
+
+                        <p>
+                            Open to learning, collaboration &amp; networking.
+                        </p>
+
+
+                        <div class="contact-list">
+
+
+                            <a href="mailto:purohitsanskar09@gmail.com"
+                               class="contact-item">
+
+                                <span class="contact-icon">
+                                    @
+                                </span>
+
+                                <span>
+
+                                    <small>
+                                        EMAIL
+                                    </small>
+
+                                    <strong>
+                                        purohitsanskar09@gmail.com
+                                    </strong>
+
+                                </span>
+
+                                <b>
+                                    ↗
+                                </b>
+
+                            </a>
+
+
+                            <a href="tel:+918770524853"
+                               class="contact-item">
+
+                                <span class="contact-icon">
+                                    +
+                                </span>
+
+                                <span>
+
+                                    <small>
+                                        PHONE
+                                    </small>
+
+                                    <strong>
+                                        +91 8770524853
+                                    </strong>
+
+                                </span>
+
+                                <b>
+                                    ↗
+                                </b>
+
+                            </a>
+
+
+                            <a href="https://www.linkedin.com/in/sanskar-purohit-26a621410/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="contact-item">
+
+                                <span class="contact-icon">
+                                    in
+                                </span>
+
+                                <span>
+
+                                    <small>
+                                        LINKEDIN
+                                    </small>
+
+                                    <strong>
+                                        Connect with me
+                                    </strong>
+
+                                </span>
+
+                                <b>
+                                    ↗
+                                </b>
+
+                            </a>
+
+
+                            <a href="https://github.com/s4nskr"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="contact-item">
+
+                                <span class="contact-icon">
+                                    GH
+                                </span>
+
+                                <span>
+
+                                    <small>
+                                        GITHUB
+                                    </small>
+
+                                    <strong>
+                                        Explore my code
+                                    </strong>
+
+                                </span>
+
+                                <b>
+                                    ↗
+                                </b>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="contact-form-wrap reveal reveal-delay">
+
+                        <div class="form-header">
+
+                            <span>
+                                SEND A MESSAGE
+                            </span>
+
+                            <small>
+                                DIRECT CHANNEL
+                            </small>
+
+                        </div>
+
+
+                        <form id="contactForm"
+                              action="https://formspree.io/f/mwlewjqy"
+                              method="POST"
+                              novalidate>
+
+
+                            <div class="form-row">
+
+                                <label>
+
+                                    <span>
+                                        YOUR NAME
+                                    </span>
+
+                                    <input
+                                        id="visitorName"
+                                        name="name"
+                                        type="text"
+                                        autocomplete="name"
+                                        placeholder="Enter your name"
+                                        minlength="2"
+                                        maxlength="80"
+                                        required>
+
+                                </label>
+
+
+                                <label>
+
+                                    <span>
+                                        YOUR EMAIL
+                                    </span>
+
+                                    <input
+                                        id="visitorEmail"
+                                        name="email"
+                                        type="email"
+                                        autocomplete="email"
+                                        placeholder="you@example.com"
+                                        maxlength="120"
+                                        required>
+
+                                </label>
+
+                            </div>
+
+
+                            <label>
+
+                                <span>
+                                    SUBJECT
+                                </span>
+
+                                <input
+                                    id="visitorSubject"
+                                    name="subject"
+                                    type="text"
+                                    placeholder="What would you like to discuss?"
+                                    minlength="2"
+                                    maxlength="120"
+                                    required>
+
+                            </label>
+
+
+                            <label>
+
+                                <span>
+                                    MESSAGE
+                                </span>
+
+                                <textarea
+                                    id="visitorMessage"
+                                    name="message"
+                                    rows="6"
+                                    placeholder="Write your message here..."
+                                    minlength="10"
+                                    maxlength="2000"
+                                    required></textarea>
+
+                            </label>
+
+
+                            <input
+                                type="hidden"
+                                name="_subject"
+                                value="New portfolio contact message — Sanskar Purohit">
+
+
+                            <button
+                                class="button button-primary form-submit"
+                                id="submitButton"
+                                type="submit">
+
+                                <span class="submit-label">
+                                    Send Message
+                                </span>
+
+                                <span class="submit-arrow">
+                                    →
+                                </span>
+
+                            </button>
+
+
+                            <p
+                                class="form-status"
+                                id="formStatus"
+                                role="status"
+                                aria-live="polite">
+                            </p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-inner">
+
+
+            <div class="footer-brand">
+
+                Sanskar's Portfolio
+
+                <small>
+                    Designed &amp; built by Sanskar Purohit
+                </small>
+
+            </div>
+
+
+            <div class="footer-meta">
+
+                <span>
+
+                    CODE
+
+                    <a href="https://github.com/s4nskr"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        github.com/s4nskr
+
+                    </a>
+
+                </span>
+
+
+                <span>
+
+                    NETWORK
+
+                    <a href="https://www.linkedin.com/in/sanskar-purohit-26a621410/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        LinkedIn Profile
+
+                    </a>
+
+                </span>
+
+
+                <span>
+                    LOCATION India
+                </span>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <span>
+
+                    ©
+                    <span id="year"></span>
+                    Sanskar Purohit
+
+                </span>
+
+
+                <a href="#home"
+                   aria-label="Back to top">
+
+                    ↑
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <button class="back-to-top"
+            id="backToTop"
+            type="button"
+            aria-label="Back to top">
+
+        ↑
+
+    </button>
+
+
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>
